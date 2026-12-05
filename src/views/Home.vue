@@ -144,6 +144,9 @@ function fallbackCopy(value) {
             <li v-for="l in links" :key="l.name">
               <a :href="l.url" target="_blank" rel="noopener">{{ l.name }}</a>
             </li>
+            <li>
+              <a href="mailto:kenaut1029@outlook.com">kenaut1029@outlook.com</a>
+            </li>
             <li v-for="item in copyContacts" :key="item.key">
               <button type="button" class="copy-qq" @click="copyContact(item)">
                 <span>{{ t(item.labelKey) }}: {{ item.value }}</span>
