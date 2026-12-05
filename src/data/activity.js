@@ -45,17 +45,41 @@ const actionTexts = {
 
 const events = ref([])
 
+const CACHE_KEY = 'github-activity'
+const CACHE_TTL = 15 * 60 * 1000
+
+function readCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY))
+    if (cached && Array.isArray(cached.events)) return cached
+  } catch {
+    // ignore invalid cache
+  }
+  return null
+}
+
 async function fetchActivity() {
+  const cached = readCache()
+  if (cached && Date.now() - cached.savedAt < CACHE_TTL) {
+    events.value = cached.events
+    return
+  }
+
   try {
     const response = await fetch(
       `https://api.github.com/users/${USERNAME}/events/public?per_page=30`,
       { headers: { Accept: 'application/vnd.github+json' } }
     )
     if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`)
-    events.value = await response.json()
+
+    const data = await response.json()
+    if (!Array.isArray(data)) throw new Error('Unexpected GitHub API response')
+
+    events.value = data
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), events: data }))
   } catch (error) {
     console.error('Failed to load GitHub activity:', error)
-    events.value = []
+    events.value = cached?.events || []
   }
 }
 
