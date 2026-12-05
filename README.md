@@ -35,13 +35,13 @@ npm run build
 
 ## Deploy
 
-Deployed to Cloudflare Pages.
+Deployed to Cloudflare Workers.
 
 ```bash
 npm run deploy
 ```
 
-GitHub Actions deploys on push to `main`. Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, and create the `kenaut-dev` Pages project beforehand.
+GitHub Actions deploys on push to `main`. Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
 
 ## Project Structure
 
