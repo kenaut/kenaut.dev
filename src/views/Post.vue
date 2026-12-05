@@ -64,6 +64,7 @@ const content = computed(() => {
           <nav class="nav-links">
             <router-link to="/">{{ t('nav.home') }}</router-link>
             <router-link to="/projects">{{ t('nav.projects') }}</router-link>
+            <router-link to="/services">{{ t('nav.services') }}</router-link>
             <router-link to="/blog">{{ t('nav.blog') }}</router-link>
             <LanguageSwitcher />
           </nav>

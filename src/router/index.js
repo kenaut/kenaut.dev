@@ -3,12 +3,14 @@ import Home from '../views/Home.vue'
 import Projects from '../views/Projects.vue'
 import Blog from '../views/Blog.vue'
 import Post from '../views/Post.vue'
+import Services from '../views/Services.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', name: 'home', component: Home },
     { path: '/projects', name: 'projects', component: Projects },
+    { path: '/services', name: 'services', component: Services },
     { path: '/blog', name: 'blog', component: Blog },
     { path: '/blog/:slug', name: 'post', component: Post },
   ],

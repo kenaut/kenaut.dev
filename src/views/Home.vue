@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { featuredProjects } from '../data/projects'
 import { activity } from '../data/activity'
+import { githubStats } from '../data/githubStats'
 import { profile } from '../data/profile'
 import { t } from '../i18n'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
@@ -88,6 +89,7 @@ function fallbackCopy(value) {
           <nav class="nav-links">
             <router-link to="/">{{ t('nav.home') }}</router-link>
             <router-link to="/projects">{{ t('nav.projects') }}</router-link>
+            <router-link to="/services">{{ t('nav.services') }}</router-link>
             <router-link to="/blog">{{ t('nav.blog') }}</router-link>
             <LanguageSwitcher />
           </nav>
@@ -106,6 +108,25 @@ function fallbackCopy(value) {
             rel="noopener"
             >{{ l.name }}</a
           >
+        </div>
+
+        <div class="github-stats">
+          <div class="github-stat">
+            <span class="github-stat-value">{{ githubStats.repos ?? '—' }}</span>
+            <span class="github-stat-label">{{ t('home.statsRepos') }}</span>
+          </div>
+          <div class="github-stat">
+            <span class="github-stat-value">{{ githubStats.issues ?? '—' }}</span>
+            <span class="github-stat-label">{{ t('home.statsIssues') }}</span>
+          </div>
+          <div class="github-stat">
+            <span class="github-stat-value">{{ githubStats.prs ?? '—' }}</span>
+            <span class="github-stat-label">{{ t('home.statsPrs') }}</span>
+          </div>
+          <div class="github-stat">
+            <span class="github-stat-value">{{ githubStats.merged ?? '—' }}</span>
+            <span class="github-stat-label">{{ t('home.statsMerged') }}</span>
+          </div>
         </div>
       </section>
 

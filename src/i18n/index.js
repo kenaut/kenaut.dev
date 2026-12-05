@@ -12,7 +12,7 @@ export const locales = [
 
 const messages = {
   zh_CN: {
-    nav: { home: '主页', projects: '项目', blog: '博客' },
+    nav: { home: '主页', projects: '项目', services: '外包服务', blog: '博客' },
     sidebar: {
       avatarAlt: '头像',
       orgsTitle: '组织',
@@ -35,6 +35,10 @@ const messages = {
       qqNumber: 'QQ 号',
       qqCopy: '点击复制',
       qqCopied: '已复制',
+      statsRepos: '项目',
+      statsIssues: 'Issue',
+      statsPrs: 'PR',
+      statsMerged: '已合并',
     },
     blog: { title: '博客', sub: 'Notes and thoughts.' },
     projects: { title: '项目', sub: 'All projects, work in progress.' },
@@ -43,7 +47,7 @@ const messages = {
     siteTitle: '星野砚秋的个人网站',
   },
   zh_TW: {
-    nav: { home: '主頁', projects: '專案', blog: '部落格' },
+    nav: { home: '主頁', projects: '專案', services: '外包服務', blog: '部落格' },
     sidebar: {
       avatarAlt: '頭像',
       orgsTitle: '組織',
@@ -66,6 +70,10 @@ const messages = {
       qqNumber: 'QQ 號碼',
       qqCopy: '點擊複製',
       qqCopied: '已複製',
+      statsRepos: '專案',
+      statsIssues: 'Issue',
+      statsPrs: 'PR',
+      statsMerged: '已合併',
     },
     blog: { title: '部落格', sub: 'Notes and thoughts.' },
     projects: { title: '專案', sub: 'All projects, work in progress.' },
@@ -74,7 +82,7 @@ const messages = {
     siteTitle: '星野硯秋的個人網站',
   },
   en: {
-    nav: { home: 'Home', projects: 'Projects', blog: 'Blog' },
+    nav: { home: 'Home', projects: 'Projects', services: 'Services', blog: 'Blog' },
     sidebar: {
       avatarAlt: 'Avatar',
       orgsTitle: 'Organizations',
@@ -97,6 +105,10 @@ const messages = {
       qqNumber: 'QQ number',
       qqCopy: 'Click to copy',
       qqCopied: 'Copied',
+      statsRepos: 'Repos',
+      statsIssues: 'Issues',
+      statsPrs: 'PRs',
+      statsMerged: 'Merged',
     },
     blog: { title: 'Blog', sub: 'Notes and thoughts.' },
     projects: { title: 'Projects', sub: 'All projects, work in progress.' },
@@ -105,7 +117,7 @@ const messages = {
     siteTitle: "Keyoweb's personal website",
   },
   ja: {
-    nav: { home: 'ホーム', projects: 'プロジェクト', blog: 'ブログ' },
+    nav: { home: 'ホーム', projects: 'プロジェクト', services: '受託開発', blog: 'ブログ' },
     sidebar: {
       avatarAlt: 'アバター',
       orgsTitle: '組織',
@@ -128,6 +140,10 @@ const messages = {
       qqNumber: 'QQ 番号',
       qqCopy: 'クリックでコピー',
       qqCopied: 'コピーしました',
+      statsRepos: 'リポジトリ',
+      statsIssues: 'Issue',
+      statsPrs: 'PR',
+      statsMerged: 'マージ済み',
     },
     blog: { title: 'ブログ', sub: 'Notes and thoughts.' },
     projects: { title: 'プロジェクト', sub: 'All projects, work in progress.' },
@@ -136,7 +152,7 @@ const messages = {
     siteTitle: '星野けんの個人サイト',
   },
   es: {
-    nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog' },
+    nav: { home: 'Inicio', projects: 'Proyectos', services: 'Servicios', blog: 'Blog' },
     sidebar: {
       avatarAlt: 'Avatar',
       orgsTitle: 'Organizaciones',
@@ -159,6 +175,10 @@ const messages = {
       qqNumber: 'Número de QQ',
       qqCopy: 'Clic para copiar',
       qqCopied: 'Copiado',
+      statsRepos: 'Repos',
+      statsIssues: 'Issues',
+      statsPrs: 'PR',
+      statsMerged: 'Fusionados',
     },
     blog: { title: 'Blog', sub: 'Notes and thoughts.' },
     projects: { title: 'Proyectos', sub: 'All projects, work in progress.' },
@@ -167,7 +187,7 @@ const messages = {
     siteTitle: 'Sitio personal de Keyoweb',
   },
   uk: {
-    nav: { home: 'Головна', projects: 'Проєкти', blog: 'Блог' },
+    nav: { home: 'Головна', projects: 'Проєкти', services: 'Послуги', blog: 'Блог' },
     sidebar: {
       avatarAlt: 'Аватар',
       orgsTitle: 'Організації',
@@ -190,6 +210,10 @@ const messages = {
       qqNumber: 'Номер QQ',
       qqCopy: 'Натисніть, щоб скопіювати',
       qqCopied: 'Скопійовано',
+      statsRepos: 'Репозиторії',
+      statsIssues: 'Issue',
+      statsPrs: 'PR',
+      statsMerged: 'Злиті',
     },
     blog: { title: 'Блог', sub: 'Notes and thoughts.' },
     projects: { title: 'Проєкти', sub: 'All projects, work in progress.' },
@@ -198,7 +222,7 @@ const messages = {
     siteTitle: 'Особистий сайт Keyoweb',
   },
   ko: {
-    nav: { home: '홈', projects: '프로젝트', blog: '블로그' },
+    nav: { home: '홈', projects: '프로젝트', services: '외주 서비스', blog: '블로그' },
     sidebar: {
       avatarAlt: '아바타',
       orgsTitle: '조직',
@@ -221,6 +245,10 @@ const messages = {
       qqNumber: 'QQ 번호',
       qqCopy: '클릭하여 복사',
       qqCopied: '복사됨',
+      statsRepos: '저장소',
+      statsIssues: 'Issue',
+      statsPrs: 'PR',
+      statsMerged: '병합됨',
     },
     blog: { title: '블로그', sub: 'Notes and thoughts.' },
     projects: { title: '대표작', sub: 'All projects, work in progress.' },
