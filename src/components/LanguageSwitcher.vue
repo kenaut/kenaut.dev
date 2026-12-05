@@ -36,13 +36,27 @@ import { locales, locale, setLocale } from '../i18n'
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 10px;
   color: var(--text-muted);
   cursor: pointer;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition:
+    color 0.2s linear,
+    border-color 0.2s linear;
+}
+
+.lang-switcher-wrap:hover {
+  border-color: var(--accent);
 }
 
 .lang-icon {
   flex-shrink: 0;
-  transition: color 0.15s ease;
+  transition: color 0.15s linear;
 }
 
 .lang-switcher {
@@ -57,6 +71,7 @@ import { locales, locale, setLocale } from '../i18n'
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+  transition: color 0.2s linear;
 }
 
 .lang-switcher-wrap:hover .lang-icon,

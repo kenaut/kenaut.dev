@@ -38,7 +38,7 @@ const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date))
     <div class="page">
       <header class="nav">
         <div class="nav-top">
-          <router-link class="nav-brand" to="/">kenaut</router-link>
+          <router-link class="nav-brand" to="/">{{ t('siteTitle') }}</router-link>
           <nav class="nav-links">
             <router-link to="/">{{ t('nav.home') }}</router-link>
             <router-link to="/projects">{{ t('nav.projects') }}</router-link>

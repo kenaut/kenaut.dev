@@ -42,7 +42,7 @@ const links = [
     <div class="page">
       <header class="nav">
         <div class="nav-top">
-          <router-link class="nav-brand" to="/">kenaut</router-link>
+          <router-link class="nav-brand" to="/">{{ t('siteTitle') }}</router-link>
           <nav class="nav-links">
             <router-link to="/">{{ t('nav.home') }}</router-link>
             <router-link to="/projects">{{ t('nav.projects') }}</router-link>
@@ -50,21 +50,22 @@ const links = [
             <LanguageSwitcher />
           </nav>
         </div>
-        <section class="hero">
-          <h1>{{ profile.name }}</h1>
-          <p class="tagline">{{ t('home.tagline') }}</p>
-          <div class="social">
-            <a
-              v-for="l in links"
-              :key="l.name"
-              :href="l.url"
-              target="_blank"
-              rel="noopener"
-              >{{ l.name }}</a
-            >
-          </div>
-        </section>
       </header>
+
+      <section class="hero">
+        <h1>{{ profile.nickname }}</h1>
+        <p class="tagline">{{ t('home.tagline') }}</p>
+        <div class="social">
+          <a
+            v-for="l in links"
+            :key="l.name"
+            :href="l.url"
+            target="_blank"
+            rel="noopener"
+            >{{ l.name }}</a
+          >
+        </div>
+      </section>
 
       <main id="top">
         <section class="section activity">

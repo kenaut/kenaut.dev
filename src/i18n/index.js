@@ -36,6 +36,7 @@ const messages = {
     projects: { title: '项目', sub: 'All projects, work in progress.' },
     post: { notFound: '文章不存在' },
     metaDescription: 'kenaut 的个人网站',
+    siteTitle: '星野砚秋的个人网站',
   },
   zh_TW: {
     nav: { home: '主頁', projects: '專案', blog: '部落格' },
@@ -62,6 +63,7 @@ const messages = {
     projects: { title: '專案', sub: 'All projects, work in progress.' },
     post: { notFound: '文章不存在' },
     metaDescription: 'kenaut 的個人網站',
+    siteTitle: '星野硯秋的個人網站',
   },
   en: {
     nav: { home: 'Home', projects: 'Projects', blog: 'Blog' },
@@ -88,6 +90,7 @@ const messages = {
     projects: { title: 'Projects', sub: 'All projects, work in progress.' },
     post: { notFound: 'Post not found' },
     metaDescription: "kenaut's personal website",
+    siteTitle: "Keyoweb's personal website",
   },
   ja: {
     nav: { home: 'ホーム', projects: 'プロジェクト', blog: 'ブログ' },
@@ -114,6 +117,7 @@ const messages = {
     projects: { title: 'プロジェクト', sub: 'All projects, work in progress.' },
     post: { notFound: '記事が見つかりません' },
     metaDescription: 'kenaut の個人サイト',
+    siteTitle: '星野けんの個人サイト',
   },
   es: {
     nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog' },
@@ -140,6 +144,7 @@ const messages = {
     projects: { title: 'Proyectos', sub: 'All projects, work in progress.' },
     post: { notFound: 'Artículo no encontrado' },
     metaDescription: 'Sitio personal de kenaut',
+    siteTitle: 'Sitio personal de Keyoweb',
   },
   uk: {
     nav: { home: 'Головна', projects: 'Проєкти', blog: 'Блог' },
@@ -166,6 +171,7 @@ const messages = {
     projects: { title: 'Проєкти', sub: 'All projects, work in progress.' },
     post: { notFound: 'Статтю не знайдено' },
     metaDescription: 'Особистий сайт kenaut',
+    siteTitle: 'Особистий сайт Keyoweb',
   },
   ko: {
     nav: { home: '홈', projects: '프로젝트', blog: '블로그' },
@@ -192,6 +198,7 @@ const messages = {
     projects: { title: '대표작', sub: 'All projects, work in progress.' },
     post: { notFound: '게시글을 찾을 수 없습니다' },
     metaDescription: 'kenaut의 개인 웹사이트',
+    siteTitle: 'Keyoweb의 개인 웹사이트',
   },
 }
 
@@ -202,6 +209,7 @@ export const locale = computed(() => currentLocale.value)
 
 function applyLocale(code) {
   document.documentElement.lang = code
+  document.title = messages[code].siteTitle
   const meta = document.querySelector('meta[name="description"]')
   if (meta) meta.setAttribute('content', messages[code].metaDescription)
 }
