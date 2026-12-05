@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue'
 import { featuredProjects } from '../data/projects'
 import { activity } from '../data/activity'
 import { profile } from '../data/profile'
@@ -10,6 +11,47 @@ const links = [
   { name: 'Bilibili', url: 'https://space.bilibili.com/1143704671' },
   { name: 'YouTube', url: 'https://www.youtube.com/@kenaut-q9e' },
 ]
+
+const copyContacts = [
+  { key: 'group', labelKey: 'home.qqGroup', value: '1054456944' },
+  { key: 'number', labelKey: 'home.qqNumber', value: '3976834946' },
+]
+const copiedKey = ref('')
+let copyTimer
+
+async function copyContact(item) {
+  let ok = false
+  try {
+    await navigator.clipboard.writeText(item.value)
+    ok = true
+  } catch {
+    ok = fallbackCopy(item.value)
+  }
+  if (!ok) return
+  copiedKey.value = item.key
+  clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => {
+    copiedKey.value = ''
+  }, 1600)
+}
+
+function fallbackCopy(value) {
+  const el = document.createElement('textarea')
+  el.value = value
+  el.setAttribute('readonly', '')
+  el.style.position = 'fixed'
+  el.style.opacity = '0'
+  document.body.appendChild(el)
+  el.select()
+  let ok = false
+  try {
+    ok = document.execCommand('copy')
+  } catch {
+    ok = false
+  }
+  el.remove()
+  return ok
+}
 </script>
 
 <template>
@@ -101,6 +143,14 @@ const links = [
           <ul class="contact-list">
             <li v-for="l in links" :key="l.name">
               <a :href="l.url" target="_blank" rel="noopener">{{ l.name }}</a>
+            </li>
+            <li v-for="item in copyContacts" :key="item.key">
+              <button type="button" class="copy-qq" @click="copyContact(item)">
+                <span>{{ t(item.labelKey) }}: {{ item.value }}</span>
+                <span class="copy-hint">{{
+                  copiedKey === item.key ? t('home.qqCopied') : t('home.qqCopy')
+                }}</span>
+              </button>
             </li>
           </ul>
         </section>
