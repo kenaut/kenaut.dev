@@ -12,7 +12,7 @@
   <tr>
     <td width="30%" valign="top" align="center">
 
-<img src="public/avatar.jpg" alt="头像" width="160" style="border-radius: 50%;" />
+<img src="src/assets/avatar.jpg" alt="头像" width="160" style="border-radius: 50%;" />
 
 ### 星野砚秋
 

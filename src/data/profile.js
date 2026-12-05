@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { locale, t } from '../i18n'
+import avatarUrl from '../assets/avatar.jpg'
 
 const nicknames = {
   zh_CN: '星野砚秋',
@@ -48,7 +49,7 @@ const orgs = {
 }
 
 export const profile = computed(() => ({
-  avatar: '/avatar.jpg',
+  avatar: avatarUrl,
   name: 'kenaut',
   nickname: nicknames[locale.value],
   altName: altNames[locale.value],
