@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name kenaut-dev"
   },
   "dependencies": {
     "markdown-it": "^15.0.0",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.8",
-    "vite": "^8.2.0"
+    "vite": "^8.2.0",
+    "wrangler": "^4.171.0"
   }
 }
